@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Medias de hombre",
+    "description": "Paquete x3 de medias para hombre adulto.",
+    "price": 6000,
+    "category": "medias",
+    "available": true,
+    "image": "/assets/images/products/medias-adulto.jpg"
+  }
+]
