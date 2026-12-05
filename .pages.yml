@@ -1,0 +1,102 @@
+# Biblioteca de fotografías de productos.
+media:
+  - name: product-images
+    label: Fotografías de productos
+    icon: Image01
+    input: assets/images/products
+    output: /assets/images/products
+    categories:
+      - image
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+    rename: safe
+
+# Productos individuales administrados desde Pages CMS.
+content:
+  - name: products
+    label: Productos
+    type: collection
+    path: data/products
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Añadir producto
+    view:
+      primary: name
+    fields:
+      - name: name
+        label: Nombre
+        type: string
+        required: true
+        options:
+          maxlength: 120
+
+      - name: description
+        label: Descripción
+        type: text
+        required: true
+
+      - name: price
+        label: Precio
+        type: number
+        required: true
+        options:
+          min: 0
+
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values:
+            - value: medias
+              label: Medias
+            - value: sudaderas
+              label: Sudaderas
+            - value: pantalonetas
+              label: Pantalonetas
+            - value: camisetas
+              label: Camisetas
+            - value: ropa-interior
+              label: Ropa interior
+
+      - name: available
+        label: Disponible
+        type: boolean
+        required: true
+        default: true
+
+      - name: image
+        label: Fotografía principal
+        type: image
+        options:
+          media: product-images
+
+      # Lista opcional preparada para tallas, colores y precios específicos.
+      - name: variants
+        label: Variantes
+        type: object
+        list: true
+        fields:
+          - name: size
+            label: Talla
+            type: string
+
+          - name: color
+            label: Color
+            type: string
+
+          - name: price
+            label: Precio de la variante
+            type: number
+            options:
+              min: 0
+
+          - name: available
+            label: Variante disponible
+            type: boolean
+            default: true
