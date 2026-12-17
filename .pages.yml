@@ -1,3 +1,9 @@
+# Configuración de Pages CMS para Variedades Dandy.
+#
+# La tienda lee el catálogo de data/products.json (una lista de productos).
+# Todo lo que se edite aquí se guarda como un commit en GitHub y GitHub Pages
+# publica el cambio en uno o dos minutos.
+
 # Biblioteca de fotografías de productos.
 media:
   - name: product-images
@@ -14,22 +20,17 @@ media:
       - webp
     rename: safe
 
-# Productos individuales administrados desde Pages CMS.
 content:
+  # Un único archivo con la lista completa de productos.
   - name: products
     label: Productos
-    type: collection
-    path: data/products
+    type: file
+    path: data/products.json
     format: json
-    filename: "{primary}.json"
-    subfolders: false
-    create:
-      label: Añadir producto
-    view:
-      primary: name
+    list: true
     fields:
       - name: name
-        label: Nombre
+        label: Nombre del producto
         type: string
         required: true
         options:
@@ -38,10 +39,9 @@ content:
       - name: description
         label: Descripción
         type: text
-        required: true
 
       - name: price
-        label: Precio
+        label: Precio en pesos (IVA incluido)
         type: number
         required: true
         options:
@@ -65,9 +65,8 @@ content:
               label: Ropa interior
 
       - name: available
-        label: Disponible
+        label: Disponible en la tienda
         type: boolean
-        required: true
         default: true
 
       - name: image
@@ -76,9 +75,9 @@ content:
         options:
           media: product-images
 
-      # Lista opcional preparada para tallas, colores y precios específicos.
+      # Opcional: tallas, colores y precio propio de cada opción.
       - name: variants
-        label: Variantes
+        label: Tallas y colores (opcional)
         type: object
         list: true
         fields:
@@ -91,12 +90,12 @@ content:
             type: string
 
           - name: price
-            label: Precio de la variante
+            label: Precio de esta opción
             type: number
             options:
               min: 0
 
           - name: available
-            label: Variante disponible
+            label: Opción disponible
             type: boolean
             default: true

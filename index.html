@@ -1,12 +1,205 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Variedades Dandy</title>
-</head>
-<body>
-    <h1>Variedades Dandy</h1>
-    <p>Próximamente encontrarás nuestro catálogo.</p>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variedades Dandy · Tienda</title>
+    <meta
+      name="description"
+      content="Catálogo de Variedades Dandy: medias, sudaderas, pantalonetas, camisetas y ropa interior. Elige tus productos, envía tu pedido por WhatsApp y coordinamos pago y envío."
+    />
+    <meta name="theme-color" content="#fbf8f3" />
+    <link rel="canonical" href="https://variedadesdandy.shop/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Variedades Dandy" />
+    <meta property="og:title" content="Variedades Dandy · Tienda" />
+    <meta
+      property="og:description"
+      content="Elige tus productos, añádelos a la cesta y envía el pedido por WhatsApp. Precios en COP con IVA incluido."
+    />
+    <meta property="og:url" content="https://variedadesdandy.shop/" />
+    <meta property="og:locale" content="es_CO" />
+  </head>
+  <body>
+    <a class="sr-only" href="#catalogo">Ir al catálogo</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">VD</span>
+          <span class="brand-text">
+            <strong>Variedades Dandy</strong>
+            <small>Tienda de ropa</small>
+          </span>
+        </a>
+        <button
+          id="cart-open"
+          class="cart-button"
+          type="button"
+          aria-label="Abrir la cesta"
+          aria-controls="cart-panel"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 5h2l1.5 10.5a1.5 1.5 0 0 0 1.5 1.3h8.2a1.5 1.5 0 0 0 1.5-1.2L20 8H7"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="20" r="1.3" fill="currentColor" />
+            <circle cx="17.5" cy="20" r="1.3" fill="currentColor" />
+          </svg>
+          <span>Cesta</span>
+          <span id="cart-badge" class="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>Ropa cómoda para todos los días</h1>
+        <p>
+          Elige lo que te gusta, añádelo a la cesta y envía el pedido por
+          WhatsApp. Coordinamos el pago y el envío directamente contigo.
+        </p>
+        <ul class="hero-points">
+          <li>Pedido por WhatsApp</li>
+          <li>Pago y envío coordinados</li>
+          <li>Precios con IVA incluido</li>
+        </ul>
+      </section>
+
+      <section id="catalogo" class="catalog wrap">
+        <div class="catalog-head">
+          <h2>Catálogo</h2>
+          <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+        </div>
+
+        <div class="catalog-tools">
+          <div
+            id="category-filters"
+            class="chips"
+            role="group"
+            aria-label="Filtrar por categoría"
+          ></div>
+          <label class="search">
+            <span class="sr-only">Buscar productos</span>
+            <input
+              id="product-search"
+              type="search"
+              placeholder="Buscar…"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div id="catalog-status" class="status-wrap" aria-live="polite"></div>
+        <div id="products-grid" class="grid" hidden></div>
+
+        <noscript>
+          <p class="status">
+            Activa JavaScript en tu navegador para ver el catálogo y usar la
+            cesta.
+          </p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-brand">Variedades Dandy</p>
+          <p class="footer-text">
+            Tienda virtual. Los pedidos, el pago y el envío se coordinan por
+            WhatsApp.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces">
+          <a id="whatsapp-link" href="#" target="_blank" rel="noopener"
+            >Escríbenos por WhatsApp</a
+          >
+          <a href="legal.html">Información legal</a>
+        </nav>
+        <p class="footer-copy">
+          © <span id="year">2026</span> Variedades Dandy · Precios en pesos
+          colombianos
+        </p>
+      </div>
+    </footer>
+
+    <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+    <aside
+      id="cart-panel"
+      class="cart-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+      inert
+    >
+      <header class="cart-head">
+        <h2 id="cart-title">Tu cesta</h2>
+        <button
+          id="cart-close"
+          class="icon-btn"
+          type="button"
+          aria-label="Cerrar la cesta"
+        >
+          ×
+        </button>
+      </header>
+
+      <div class="cart-body">
+        <p id="cart-empty" class="cart-empty">
+          Tu cesta está vacía. Añade productos del catálogo.
+        </p>
+        <ul id="cart-items" class="cart-items"></ul>
+      </div>
+
+      <div id="cart-summary" class="cart-summary" hidden>
+        <dl class="totals">
+          <div class="total-row">
+            <dt>Total productos</dt>
+            <dd id="cart-total">$ 0</dd>
+          </div>
+          <div id="cart-iva-row" class="total-row total-row-muted" hidden>
+            <dt>IVA incluido</dt>
+            <dd id="cart-iva"></dd>
+          </div>
+        </dl>
+        <p class="cart-note">
+          El valor del envío se acuerda por WhatsApp según la ciudad y el
+          barrio. El pago se coordina por el mismo medio.
+        </p>
+        <button
+          id="cart-send"
+          class="btn btn-primary btn-block"
+          type="button"
+        >
+          Enviar pedido por WhatsApp
+        </button>
+        <p id="cart-notice" class="cart-notice" hidden></p>
+        <div class="cart-secondary">
+          <button id="cart-download" class="btn btn-ghost" type="button">
+            Descargar PDF
+          </button>
+          <button id="cart-clear" class="btn btn-ghost" type="button">
+            Vaciar
+          </button>
+        </div>
+        <p class="cart-fineprint">
+          Se genera un PDF con el detalle del pedido para adjuntarlo en el chat.
+        </p>
+      </div>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/vendor/jspdf.umd.min.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
 </html>
