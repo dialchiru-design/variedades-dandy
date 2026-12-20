@@ -161,18 +161,19 @@ GitHub Pages sirve la rama `main` en la raíz del repo. El `CNAME` ya apunta a
 
 - **Variedades Dandy** — Calle 24 A Sur 38-04, Villavicencio (Meta).
 - Contacto: solo por **WhatsApp +57 313 278 5380** (no se publica correo).
-- **NIT:** pendiente de registrar en `legal.html` cuando se tenga; no se debe
-  publicar la cédula de la titular.
+- **NIT:** `1043870693-3`, publicado en `legal.html` como NIT del comercio.
+  No se incluyen otros datos de identificación personal.
 - **Precios:** en pesos colombianos (COP). Por ahora **sin IVA discriminado**
   (`ivaRate: 0`, `showIva: false`) mientras se tramita la facturación
   electrónica ante la DIAN; cuando esté lista, activar IVA en `config.js`.
 - **Pago:** por **Bre-B** a la llave **3102911425**; el comprobante se envía
   por WhatsApp.
 - **Envíos:** se acuerdan por WhatsApp según ciudad y barrio.
-- **Cambios y devoluciones:** no se aceptan cambios ni devoluciones de
-  prendas íntimas (medias, panties, boxers, sostenes) por higiene; se respeta
-  el derecho de retracto (5 días hábiles) y la garantía legal. El detalle está
-  en `legal.html`.
+- **Cambios y devoluciones:** no se ofrecen cambios voluntarios. Solo aplican
+  el derecho de retracto (5 días hábiles) y la garantía legal. No se aceptan
+  cambios ni devoluciones de prendas íntimas (medias, panties, boxers,
+  sostenes) por higiene, salvo defecto de fábrica cubierto por la garantía.
+  El detalle está en `legal.html`.
 - La tienda no recoge datos personales en servidores propios: el pedido viaja
   solo por WhatsApp. El detalle del tratamiento de datos está en `legal.html`.
 - Antes de publicar cambios legales, revisar `legal.html` y el texto de
