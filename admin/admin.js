@@ -25,18 +25,28 @@
   const IMAGES_DIR = "assets/images/products";
 
   const CATEGORIES = [
+    { value: "ropa-dama", label: "Ropa para dama" },
+    { value: "ropa-caballero", label: "Ropa para caballero" },
+    { value: "ropa-ninos", label: "Ropa para niños" },
+    { value: "ropa-interior", label: "Ropa interior" },
     { value: "medias", label: "Medias" },
+    { value: "camisetas", label: "Camisetas" },
     { value: "sudaderas", label: "Sudaderas" },
     { value: "pantalonetas", label: "Pantalonetas" },
-    { value: "camisetas", label: "Camisetas" },
-    { value: "ropa-interior", label: "Ropa interior" },
+    { value: "hogar", label: "Artículos para el hogar" },
+    { value: "plasticos", label: "Productos de plástico" },
+    { value: "vasos", label: "Vasos y recipientes" },
+    { value: "belleza", label: "Artículos de belleza" },
+    { value: "mascotas", label: "Accesorios para mascotas" },
+    { value: "materas-almohadas", label: "Materas y almohadas" },
+    { value: "otros", label: "Otros productos" },
   ];
   const CATEGORY_LABELS = new Map(CATEGORIES.map((c) => [c.value, c.label]));
 
   const PLACEHOLDER_IMAGE =
     "data:image/svg+xml;charset=utf-8," +
     encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375"><rect width="300" height="375" fill="#f9ebf0"/><text x="150" y="192" font-family="Arial, sans-serif" font-size="18" fill="#b58a9a" text-anchor="middle">Sin foto</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375"><rect width="300" height="375" fill="#f4efec"/><text x="150" y="192" font-family="Arial, sans-serif" font-size="18" fill="#8a7a7f" text-anchor="middle">Sin foto</text></svg>`,
     );
 
   const PHOTO_NOTE_DEFAULT =
@@ -1171,7 +1181,7 @@
 
     const ok = await confirmDialog({
       title: `¿Eliminar «${name}»?`,
-      text: "Se quitará de la tienda y de las cestas de los clientes. Esta acción no se puede deshacer.",
+      text: "Se quitará de la tienda y de los carritos de los clientes. Esta acción no se puede deshacer.",
       okLabel: "Eliminar",
       cancelLabel: "Cancelar",
       danger: true,

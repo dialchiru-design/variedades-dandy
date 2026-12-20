@@ -1,20 +1,34 @@
 /**
- * Lógica pura de la tienda: formato de precios, catálogo y cesta.
+ * Lógica pura de la tienda: formato de precios, catálogo y carrito.
  * No toca el DOM ni el almacenamiento, para poder probarla por separado.
  */
 
 export const CATEGORIES = [
+  { value: "ropa-dama", label: "Ropa para dama" },
+  { value: "ropa-caballero", label: "Ropa para caballero" },
+  { value: "ropa-ninos", label: "Ropa para niños" },
+  { value: "ropa-interior", label: "Ropa interior" },
   { value: "medias", label: "Medias" },
+  { value: "camisetas", label: "Camisetas" },
   { value: "sudaderas", label: "Sudaderas" },
   { value: "pantalonetas", label: "Pantalonetas" },
-  { value: "camisetas", label: "Camisetas" },
-  { value: "ropa-interior", label: "Ropa interior" },
+  { value: "hogar", label: "Artículos para el hogar" },
+  { value: "plasticos", label: "Productos de plástico" },
+  { value: "vasos", label: "Vasos y recipientes" },
+  { value: "belleza", label: "Artículos de belleza" },
+  { value: "mascotas", label: "Accesorios para mascotas" },
+  { value: "materas-almohadas", label: "Materas y almohadas" },
+  { value: "otros", label: "Otros productos" },
 ];
 
 const CATEGORY_LABELS = new Map(CATEGORIES.map((c) => [c.value, c.label]));
 
 export function categoryLabel(value) {
   return CATEGORY_LABELS.get(value) || "Otros";
+}
+
+export function categoryExists(value) {
+  return CATEGORY_LABELS.has(String(value || ""));
 }
 
 /** Formatea un importe en la moneda configurada (sin decimales para COP). */
@@ -39,6 +53,14 @@ function asText(value) {
 function asPrice(value) {
   const number = Number(value);
   return Number.isFinite(number) && number > 0 ? Math.round(number) : 0;
+}
+
+/** Minúsculas y sin tildes, para que la búsqueda no dependa de cómo se escriba. */
+function fold(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 /**
@@ -67,11 +89,14 @@ export function normalizeProducts(raw) {
             .filter((v) => v.size || v.color)
         : [];
 
+      const rawCategory = asText(item.category).toLowerCase();
+      const category = CATEGORY_LABELS.has(rawCategory) ? rawCategory : "otros";
+
       return {
         name: asText(item.name),
         description: asText(item.description),
         price: asPrice(item.price),
-        category: asText(item.category),
+        category,
         available: item.available !== false,
         image: asText(item.image),
         variants,
@@ -94,23 +119,28 @@ export function lineKey(name, variantLabel) {
 
 /** Filtra el catálogo por categoría y texto de búsqueda. */
 export function filterProducts(products, { category = "all", query = "" } = {}) {
-  const needle = query.trim().toLowerCase();
+  const needle = fold(query.trim());
   return products.filter((product) => {
     if (category !== "all" && product.category !== category) return false;
     if (!needle) return true;
-    return `${product.name} ${product.description}`
-      .toLowerCase()
-      .includes(needle);
+    return fold(
+      `${product.name} ${product.description} ${categoryLabel(product.category)}`,
+    ).includes(needle);
   });
 }
 
-/** Categorías que realmente tienen productos, en el orden de CATEGORIES. */
-export function availableCategories(products) {
-  const used = new Set(products.map((p) => p.category));
+/**
+ * Categorías que tienen productos, en el orden de CATEGORIES.
+ * Si se pasa una categoría seleccionada, también se incluye aunque esté vacía
+ * para que la persona pueda ver que el filtro está activo y limpiarlo.
+ */
+export function availableCategories(products, includeValue = "") {
+  const used = new Set(products.map((p) => p.category).filter(Boolean));
+  if (includeValue && categoryExists(includeValue)) used.add(includeValue);
   return CATEGORIES.filter((c) => used.has(c.value));
 }
 
-/** Añade (o suma) una unidad de un producto/variante a la cesta. */
+/** Agrega (o suma) una unidad de un producto/variante al carrito. */
 export function addToCart(cart, product, variantLabel = "") {
   const variant = product.variants.find(
     (v) => [v.size, v.color].filter(Boolean).join(" · ") === variantLabel,
@@ -150,8 +180,8 @@ export function cartCount(cart) {
 }
 
 /**
- * Totales. Los precios ya incluyen IVA, así que el total es la suma y el IVA
- * es la parte que va dentro de ese total (no se suma aparte).
+ * Totales de los productos. Los precios ya incluyen IVA, así que el subtotal
+ * es la suma y, cuando se discrimina, el IVA es la parte que va dentro.
  */
 export function computeTotals(cart, ivaRate = 0) {
   const total = cart.reduce((sum, line) => sum + line.price * line.qty, 0);
@@ -167,7 +197,7 @@ export function computeTotals(cart, ivaRate = 0) {
 }
 
 /**
- * Reconstruye la cesta guardada contra el catálogo actual.
+ * Reconstruye el carrito guardado contra el catálogo actual.
  * Descarta líneas de productos borrados, agotados o con precio nuevo.
  */
 export function hydrateCart(stored, products) {
@@ -227,22 +257,39 @@ export function isWhatsappConfigured(number) {
   return String(number || "").replace(/\D/g, "").length >= 10;
 }
 
-/** Texto que acompaña al PDF al compartirlo por WhatsApp. */
-export function orderMessage(config, totals) {
+/** Texto que acompaña al resumen del pedido al compartirlo por WhatsApp. */
+export function orderMessage(config, cart, totals) {
+  const units = cartCount(cart);
+  const money = (value) => formatMoney(value, config);
   const lines = [
     `Hola ${config.businessName}, quiero hacer este pedido:`,
-    `Total de productos: ${formatMoney(totals.total, config)}.`,
+    "",
+    "Adjunto el resumen del pedido en PDF.",
+    "",
+    "Productos:",
   ];
+
+  for (const line of cart) {
+    const variant = line.variant ? ` (${line.variant})` : "";
+    lines.push(
+      `- ${line.qty} × ${line.name}${variant} — ${money(line.price)} c/u — ${money(line.price * line.qty)}`,
+    );
+  }
+
+  lines.push(
+    "",
+    `Subtotal de productos (${units} ${units === 1 ? "unidad" : "unidades"}): ${money(totals.total)}`,
+    "Envío: por confirmar según la ciudad y el barrio",
+    "Total: pendiente de confirmación",
+    "",
+    "La disponibilidad, el costo de envío y el valor definitivo los confirma el establecimiento antes del pago.",
+  );
 
   if (config.brebKey) {
     lines.push(`Pago por Bre-B a la llave ${config.brebKey}.`);
   }
 
-  lines.push(
-    "Adjunto el PDF con el detalle.",
-    "Mi nombre: ",
-    "Mi ciudad y dirección: ",
-  );
+  lines.push("", "Nombre:", "Ciudad y dirección de entrega:", "Teléfono de contacto:");
 
   return lines.join("\n");
 }

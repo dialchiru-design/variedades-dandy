@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Variedades Dandy · Tienda</title>
+    <title>Variedades Dandy · Catálogo</title>
     <meta
       name="description"
-      content="Variedades Dandy, tu tienda de variedades en Villavicencio: medias, ropa interior, sudaderas, pantalonetas y camisetas. Elige tus productos, envía el pedido por WhatsApp y paga por Bre-B."
+      content="Catálogo de Variedades Dandy en Villavicencio: ropa para dama, caballero y niños, ropa interior, medias, artículos para el hogar, belleza y accesorios para mascotas. Pedidos por WhatsApp y pago por Bre-B."
     />
     <meta name="theme-color" content="#600D31" />
     <link rel="canonical" href="https://variedadesdandy.shop/" />
@@ -14,137 +14,260 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Variedades Dandy" />
-    <meta property="og:title" content="Variedades Dandy · Todo lo que necesitas, al mejor precio" />
+    <meta property="og:title" content="Variedades Dandy · Catálogo" />
     <meta
       property="og:description"
-      content="Elige tus productos, añádelos a la cesta y envía el pedido por WhatsApp con el PDF de tu compra. Pago por Bre-B."
+      content="Ropa, hogar, belleza y accesorios para mascotas en Villavicencio. Arma tu pedido, envíalo por WhatsApp y paga por Bre-B."
     />
     <meta property="og:url" content="https://variedadesdandy.shop/" />
     <meta property="og:locale" content="es_CO" />
   </head>
   <body>
-    <a class="sr-only" href="#catalogo">Ir al catálogo</a>
+    <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <span class="topbar-loc">Villavicencio, Meta · Calle 24 A Sur 38-04</span>
+        <a href="https://wa.me/573132785380" target="_blank" rel="noopener"
+          >WhatsApp +57 313 278 5380</a
+        >
+      </div>
+    </div>
 
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="./" aria-label="Variedades Dandy, ir al inicio">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="assets/images/logo-d.svg" alt="" width="30" height="34" />
-          </span>
+          <img
+            class="brand-mark"
+            src="assets/images/logo-d.svg"
+            alt=""
+            width="30"
+            height="34"
+          />
           <span class="brand-text">
             <strong>Variedades Dandy</strong>
-            <small>Todo lo que necesitas, al mejor precio</small>
+            <small>Villavicencio</small>
           </span>
         </a>
-        <button
-          id="cart-open"
-          class="cart-button"
-          type="button"
-          aria-label="Abrir la cesta"
-          aria-controls="cart-panel"
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="./" aria-current="page">Inicio</a>
+          <a href="#catalogo">Catálogo</a>
+          <details class="nav-cats">
+            <summary>Categorías</summary>
+            <div class="nav-cats-panel" data-category-menu></div>
+          </details>
+        </nav>
+
+        <form
+          class="header-search"
+          role="search"
+          action="./"
+          method="get"
+          data-search-form
         >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M4 5h2l1.5 10.5a1.5 1.5 0 0 0 1.5 1.3h8.2a1.5 1.5 0 0 0 1.5-1.2L20 8H7"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+          <label class="sr-only" for="header-search-input">Buscar productos</label>
+          <input
+            id="header-search-input"
+            name="q"
+            type="search"
+            placeholder="Buscar productos"
+            autocomplete="off"
+            data-search-input
+          />
+          <button type="submit" aria-label="Buscar productos">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="m16.5 16.5 4 4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <button
+            id="cart-open"
+            class="cart-button"
+            type="button"
+            aria-label="Abrir carrito de compras"
+            aria-controls="cart-panel"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 5h2l1.5 10.5a1.5 1.5 0 0 0 1.5 1.3h8.2a1.5 1.5 0 0 0 1.5-1.2L20 8H7"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="10" cy="20" r="1.3" fill="currentColor" />
+              <circle cx="17.5" cy="20" r="1.3" fill="currentColor" />
+            </svg>
+            <span class="cart-button-label">Carrito</span>
+            <span id="cart-badge" class="cart-badge" hidden>0</span>
+          </button>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <div class="wrap mobile-menu-inner">
+          <form
+            class="mobile-search"
+            role="search"
+            action="./"
+            method="get"
+            data-search-form
+          >
+            <label class="sr-only" for="mobile-search-input">Buscar productos</label>
+            <input
+              id="mobile-search-input"
+              name="q"
+              type="search"
+              placeholder="Buscar productos"
+              autocomplete="off"
+              data-search-input
             />
-            <circle cx="10" cy="20" r="1.3" fill="currentColor" />
-            <circle cx="17.5" cy="20" r="1.3" fill="currentColor" />
-          </svg>
-          <span>Cesta</span>
-          <span id="cart-badge" class="cart-badge" hidden>0</span>
-        </button>
+            <button type="submit">Buscar</button>
+          </form>
+          <nav aria-label="Navegación móvil">
+            <a href="./" aria-current="page">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <p class="mobile-menu-title">Categorías</p>
+            <div class="mobile-cats" data-category-menu></div>
+          </nav>
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="wrap hero-inner">
-          <p class="hero-kicker">Variedades Dandy · Villavicencio</p>
-          <h1>Todo lo que necesitas, <span>al mejor precio</span></h1>
-          <p class="hero-text">
-            Medias, ropa interior, sudaderas, pantalonetas y camisetas para toda
-            la familia. Arma tu cesta, envía el pedido por WhatsApp y paga fácil
-            por Bre-B.
-          </p>
-          <ul class="hero-points">
-            <li>Pedido por WhatsApp</li>
-            <li>Pago por Bre-B</li>
-            <li>Envío coordinado contigo</li>
-          </ul>
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="wrap intro-inner">
+          <div class="intro-copy">
+            <h1 id="intro-title">Variedades Dandy</h1>
+            <p>
+              Tienda de variedades en Villavicencio. Vendemos ropa para dama,
+              caballero y niños, ropa interior, medias, camisetas, sudaderas y
+              pantalonetas; artículos para el hogar, productos de plástico,
+              vasos y recipientes, artículos de belleza, accesorios para
+              mascotas, materas y almohadas.
+            </p>
+          </div>
+          <dl class="intro-info" aria-label="Información de compra">
+            <div>
+              <dt>Pedidos</dt>
+              <dd>
+                Por WhatsApp al
+                <a
+                  href="https://wa.me/573132785380"
+                  target="_blank"
+                  rel="noopener"
+                  >+57 313 278 5380</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Pago</dt>
+              <dd>
+                Transferencia Bre-B a la llave
+                <strong data-breb-key>3102911425</strong>
+                <button
+                  class="copy-inline"
+                  type="button"
+                  data-copy-key
+                  aria-label="Copiar llave Bre-B"
+                >
+                  Copiar
+                </button>
+                <span class="intro-note">Confirma el valor antes de pagar.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Envíos</dt>
+              <dd>
+                Se acuerdan por WhatsApp según la ciudad y el barrio.
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section class="steps wrap" aria-label="Cómo comprar">
-        <article class="step">
-          <span class="step-num" aria-hidden="true">1</span>
-          <h2>Elige tus productos</h2>
-          <p>Añádelos a la cesta y revisa tu pedido cuando quieras.</p>
-        </article>
-        <article class="step">
-          <span class="step-num" aria-hidden="true">2</span>
-          <h2>Envía tu pedido</h2>
-          <p>
-            Compartimos un PDF con el detalle de tu cesta directamente por
-            WhatsApp.
-          </p>
-        </article>
-        <article class="step step-payment">
-          <span class="step-num" aria-hidden="true">3</span>
-          <h2>Paga por Bre-B</h2>
-          <p class="step-payment-key">
-            <span>Llave Bre-B</span>
-            <strong data-breb-key>3102911425</strong>
-          </p>
-          <button class="step-copy" type="button" data-copy-key>
-            Copiar llave
-          </button>
-        </article>
-      </section>
+      <section id="catalogo" class="catalog" aria-labelledby="catalog-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="catalog-title" tabindex="-1">Productos</h2>
+            <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+          </div>
 
-      <section id="catalogo" class="catalog wrap">
-        <div class="catalog-head">
-          <h2>Catálogo</h2>
-          <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+          <div class="catalog-tools">
+            <form
+              class="catalog-search"
+              role="search"
+              action="./"
+              method="get"
+              data-search-form
+            >
+              <label class="sr-only" for="catalog-search-input"
+                >Buscar productos</label
+              >
+              <input
+                id="catalog-search-input"
+                name="q"
+                type="search"
+                placeholder="Buscar productos"
+                autocomplete="off"
+                data-search-input
+              />
+            </form>
+            <div
+              id="category-filters"
+              class="chips"
+              role="group"
+              aria-label="Filtrar por categoría"
+            ></div>
+            <button id="clear-filters" class="btn btn-text" type="button" hidden>
+              Limpiar filtros
+            </button>
+          </div>
+
+          <div id="catalog-status" class="status-wrap" aria-live="polite"></div>
+          <div id="products-grid" class="grid" hidden></div>
+
+          <noscript>
+            <p class="status">
+              Activa JavaScript en tu navegador para ver el catálogo y usar el
+              carrito de compras.
+            </p>
+          </noscript>
         </div>
-
-        <div class="catalog-tools">
-          <div
-            id="category-filters"
-            class="chips"
-            role="group"
-            aria-label="Filtrar por categoría"
-          ></div>
-          <label class="search">
-            <span class="sr-only">Buscar productos</span>
-            <input
-              id="product-search"
-              type="search"
-              placeholder="Buscar…"
-              autocomplete="off"
-            />
-          </label>
-        </div>
-
-        <div id="catalog-status" class="status-wrap" aria-live="polite"></div>
-        <div id="products-grid" class="grid" hidden></div>
-
-        <noscript>
-          <p class="status">
-            Activa JavaScript en tu navegador para ver el catálogo y usar la
-            cesta.
-          </p>
-        </noscript>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
+    <footer class="site-footer" id="contacto">
+      <div class="wrap footer-main">
         <div class="footer-about">
-          <span class="footer-logo">
+          <a class="footer-logo" href="./" aria-label="Variedades Dandy, ir al inicio">
             <img
               src="assets/images/variedades-dandy.svg"
               alt="Variedades Dandy"
@@ -152,35 +275,46 @@
               height="103"
               loading="lazy"
             />
-          </span>
-          <p class="footer-text">
-            Tienda de variedades en Villavicencio. Los pedidos se envían por
-            WhatsApp y el pago se realiza por Bre-B.
+          </a>
+          <p>
+            Tienda de variedades en Villavicencio: ropa, hogar, belleza,
+            mascotas y artículos para el día a día.
           </p>
         </div>
         <div class="footer-col">
-          <p class="footer-heading">Contacto</p>
-          <a id="whatsapp-link" href="#" target="_blank" rel="noopener"
-            >WhatsApp +57 313 278 5380</a
-          >
-          <p>Calle 24 A Sur 38-04, Villavicencio</p>
+          <h2>Contacto</h2>
+          <p>
+            <a
+              id="whatsapp-link"
+              href="https://wa.me/573132785380"
+              target="_blank"
+              rel="noopener"
+              >WhatsApp +57 313 278 5380</a
+            >
+          </p>
+          <p>Calle 24 A Sur 38-04<br />Villavicencio (Meta)</p>
         </div>
         <div class="footer-col">
-          <p class="footer-heading">Pago</p>
-          <p>Bre-B · Llave <strong data-breb-key>3102911425</strong></p>
-          <p class="footer-muted">Envía el comprobante por WhatsApp.</p>
+          <h2>Pago</h2>
+          <p>Transferencia Bre-B</p>
+          <p>Llave <strong data-breb-key>3102911425</strong></p>
+          <p>Envía el comprobante por WhatsApp.</p>
         </div>
-        <nav class="footer-col footer-links" aria-label="Enlaces">
-          <p class="footer-heading">Información</p>
-          <a href="legal.html">Información legal</a>
-          <a id="footer-whatsapp" href="#" target="_blank" rel="noopener"
-            >Escríbenos por WhatsApp</a
+        <nav class="footer-col footer-links" aria-label="Información">
+          <h2>Información</h2>
+          <a href="legal.html">Términos y condiciones</a>
+          <a href="legal.html#datos">Política de privacidad</a>
+          <a href="legal.html#pqr">Peticiones, quejas y reclamos</a>
+          <a href="https://www.sic.gov.co" target="_blank" rel="noopener"
+            >Superintendencia de Industria y Comercio (SIC)</a
           >
         </nav>
-        <p class="footer-copy">
-          © <span id="year">2026</span> Variedades Dandy · Precios en pesos
-          colombianos (COP)
+      </div>
+      <div class="wrap footer-bottom">
+        <p>
+          © <span data-year>2026</span> Variedades Dandy · NIT 1043870693-3
         </p>
+        <p>Precios en pesos colombianos (COP)</p>
       </div>
     </footer>
 
@@ -196,75 +330,130 @@
       inert
     >
       <header class="cart-head">
-        <h2 id="cart-title">Tu cesta</h2>
+        <div>
+          <h2 id="cart-title">Carrito de compras</h2>
+          <p id="cart-head-count" class="cart-head-count">Sin productos</p>
+        </div>
         <button
           id="cart-close"
           class="icon-btn"
           type="button"
-          aria-label="Cerrar la cesta"
+          aria-label="Cerrar carrito de compras"
         >
-          ×
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path
+              d="m6 6 12 12M18 6 6 18"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+          </svg>
         </button>
       </header>
 
-      <div class="cart-body">
-        <p id="cart-empty" class="cart-empty">
-          Tu cesta está vacía. Añade productos del catálogo.
-        </p>
-        <ul id="cart-items" class="cart-items"></ul>
-      </div>
-
-      <div id="cart-summary" class="cart-summary" hidden>
-        <dl class="totals">
-          <div class="total-row">
-            <dt>Total productos</dt>
-            <dd id="cart-total">$ 0</dd>
-          </div>
-          <div id="cart-iva-row" class="total-row total-row-muted" hidden>
-            <dt>IVA incluido</dt>
-            <dd id="cart-iva"></dd>
-          </div>
-        </dl>
-
-        <div class="breb-box">
-          <div class="breb-head">
-            <span class="breb-label">Pago por Bre-B</span>
-            <button class="breb-copy" type="button" data-copy-key>
-              Copiar llave
+      <div class="cart-scroll">
+        <div class="cart-body">
+          <div id="cart-empty" class="cart-empty">
+            <p class="cart-empty-title">Tu carrito está vacío</p>
+            <p class="cart-empty-text">
+              Explora el catálogo y agrega los productos que quieras pedir.
+            </p>
+            <button id="cart-empty-action" class="btn btn-secondary" type="button">
+              Ver productos
             </button>
           </div>
-          <p class="breb-key" data-breb-key>3102911425</p>
-          <p class="breb-hint">
-            Transfiere el total a esta llave y envía el comprobante por
-            WhatsApp.
-          </p>
+          <ul id="cart-items" class="cart-items"></ul>
         </div>
 
-        <p id="cart-shipping-note" class="cart-note">
-          El valor del envío se acuerda por WhatsApp según la ciudad y el
-          barrio.
-        </p>
-        <button
-          id="cart-send"
-          class="btn btn-primary btn-block"
-          type="button"
-        >
-          Enviar pedido por WhatsApp
-        </button>
-        <p id="cart-notice" class="cart-notice" hidden></p>
-        <div class="cart-secondary">
-          <button id="cart-download" class="btn btn-ghost" type="button">
-            Descargar PDF
+        <div id="cart-summary" class="cart-summary" hidden>
+          <h3 class="summary-title">Resumen del pedido</h3>
+          <dl class="summary-rows">
+            <div>
+              <dt>Productos (<span id="cart-units">0</span> <span id="cart-units-word">unidades</span>)</dt>
+              <dd id="cart-subtotal">$ 0</dd>
+            </div>
+            <div id="cart-iva-row" class="summary-iva" hidden>
+              <dt>IVA incluido</dt>
+              <dd id="cart-iva"></dd>
+            </div>
+            <div>
+              <dt>Envío</dt>
+              <dd class="pending">Por confirmar</dd>
+            </div>
+            <div class="summary-total">
+              <dt>Total</dt>
+              <dd class="pending">Pendiente de confirmación</dd>
+            </div>
+          </dl>
+
+          <p id="cart-shipping-note" class="cart-note">
+            El costo del envío se acuerda por WhatsApp según la ciudad y el
+            barrio. La disponibilidad y el valor definitivo se confirman antes
+            del pago.
+          </p>
+
+          <div class="breb-box">
+            <div class="breb-head">
+              <span class="breb-label">Pago por Bre-B</span>
+              <button class="breb-copy" type="button" data-copy-key>
+                Copiar llave
+              </button>
+            </div>
+            <p class="breb-key" data-breb-key>3102911425</p>
+            <p class="breb-hint">
+              Confirma primero con nosotros el pedido y el valor total. Después
+              transfiere a esta llave y envía el comprobante por WhatsApp.
+            </p>
+          </div>
+
+          <button
+            id="cart-send"
+            class="btn btn-primary btn-block"
+            type="button"
+          >
+            Enviar pedido por WhatsApp
           </button>
-          <button id="cart-clear" class="btn btn-ghost" type="button">
-            Vaciar
-          </button>
+          <p class="cart-disclaimer">
+            Se abrirá WhatsApp con el resumen del pedido. Abrir el chat no
+            confirma la compra ni vacía el carrito: primero confirmamos
+            disponibilidad, envío y valor definitivo.
+          </p>
+          <p id="cart-notice" class="cart-notice" hidden></p>
+
+          <div class="cart-secondary">
+            <button id="cart-download" class="btn btn-secondary" type="button">
+              Descargar PDF
+            </button>
+            <button id="cart-clear" class="btn btn-text" type="button">
+              Vaciar carrito
+            </button>
+          </div>
         </div>
-        <p class="cart-fineprint">
-          Se genera un PDF con el detalle del pedido para adjuntarlo en el chat.
-        </p>
       </div>
     </aside>
+
+    <dialog
+      id="product-dialog"
+      class="product-dialog"
+      aria-labelledby="product-dialog-title"
+    >
+      <button
+        id="product-dialog-close"
+        class="icon-btn dialog-close"
+        type="button"
+        aria-label="Cerrar detalles del producto"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+          <path
+            d="m6 6 12 12M18 6 6 18"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <div id="product-dialog-body" class="product-dialog-body"></div>
+    </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

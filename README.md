@@ -12,16 +12,17 @@ La madre de la dueña edita el inventario desde su teléfono con la app
 ## Cómo funciona
 
 ```
-index.html                    Tienda: catálogo, filtros, cesta y PDF
-legal.html                    Información legal y política de cambios
+index.html                    Tienda: catálogo, búsqueda, carrito y PDF
+legal.html                    Términos, privacidad y política de cambios
 data/products.json            Lista de productos (catálogo único)
 assets/images/products/       Fotografías de productos
 assets/images/                Logo y marca (SVG + PNG para el PDF)
-assets/js/config.js           WhatsApp, Bre-B, IVA (apagado), textos
-assets/js/store.js            Precios, cesta y mensaje de WhatsApp
-assets/js/pdf.js              PDF del pedido con el logo
-assets/js/app.js              Catálogo, cesta, copiar llave Bre-B
-assets/css/styles.css         Estilos de la tienda
+assets/js/config.js           WhatsApp, Bre-B, NIT, textos
+assets/js/store.js            Categorías, precios, carrito y mensaje de WhatsApp
+assets/js/site.js             Menú móvil y categorías compartidas
+assets/js/pdf.js              Resumen del pedido en PDF con el logo
+assets/js/app.js              Catálogo, ficha, carrito, Bre-B y WhatsApp
+assets/css/styles.css         Estilos de la tienda y de la página legal
 assets/vendor/                jsPDF 2.5.2 (MIT), incluido sin CDN
 admin/                        App web de inventario (HTML/CSS/JS, sin deps)
 apk/                          Proyecto Android (WebView) y script de compilación
@@ -31,35 +32,71 @@ CNAME                         Dominio de GitHub Pages
 ```
 
 1. La tienda descarga `data/products.json?v=…` y muestra los productos
-   disponibles (`available: true`), con búsqueda y filtros por categoría.
-2. La cesta se guarda en el navegador (`localStorage`); sobrevive al cierre
-   de la pestaña.
-3. Al pulsar **Enviar pedido por WhatsApp** se genera el PDF con productos,
-   cantidades y total:
+   disponibles (`available: true`), con búsqueda, filtros por categoría y
+   ficha de producto. La búsqueda y la categoría quedan en la dirección
+   (`?q=…&categoria=…`) para poder compartir enlaces.
+2. El carrito se guarda en el navegador (`localStorage`); sobrevive al cierre
+   de la pestaña. Se pueden ajustar cantidades, quitar productos o vaciarlo
+   con confirmación. El resumen muestra unidades, subtotal de productos,
+   envío «por confirmar» y total «pendiente de confirmación»: el subtotal no
+   es el total definitivo del pedido.
+3. Al pulsar **Enviar pedido por WhatsApp** se genera el PDF «Resumen de
+   pedido» con logo, fecha, datos del comercio, productos, variantes,
+   cantidades, precios y totales pendientes:
    - En el móvil (Android/iOS) se abre el menú de compartir con el PDF
-     adjunto: se elige WhatsApp y se abre el chat con el número del negocio.
+     adjunto y el mensaje escrito.
    - En el ordenador el PDF se descarga y se abre WhatsApp con el mensaje
      escrito; hay que adjuntar el PDF descargado.
-4. **Descargar PDF** también está disponible en la cesta.
-5. El envío no se cobra en la web: se acuerda por WhatsApp. El pago es por
-   **Bre-B** a la llave **3102911425** (a nombre de Variedades Dandy); la
-   llave se muestra en la tienda, en la cesta y en el PDF, con botón para
-   copiarla.
+   - Abrir WhatsApp no vacía el carrito ni confirma la compra: el
+     establecimiento confirma disponibilidad, envío y valor final.
+4. **Descargar PDF** también está disponible en el carrito. El documento es
+   un resumen de pedido, no una factura electrónica ni una confirmación de
+   compra.
+5. El envío no se cobra en la web: se acuerda por WhatsApp según la ciudad y
+   el barrio. El pago es por **Bre-B** a la llave **3102911425** (a nombre de
+   Variedades Dandy), después de confirmar el pedido y el valor; la llave se
+   muestra en la tienda, el carrito y el PDF, con botón para copiarla.
 6. **IVA:** por ahora los precios se muestran en pesos colombianos (COP) sin
    discriminar IVA (`ivaRate: 0`, `showIva: false`) mientras avanza la
    facturación electrónica. Cuando esté lista, se cambia en `config.js` y la
    tienda y el PDF vuelven a mostrar «IVA incluido» y el desglose.
 
+## Categorías
+
+La lista única está en `assets/js/store.js` (`CATEGORIES`). Al cambiarla hay
+que sincronizarla manualmente en `admin/admin.js` y en `.pages.yml`:
+
+- Ropa para dama (`ropa-dama`)
+- Ropa para caballero (`ropa-caballero`)
+- Ropa para niños (`ropa-ninos`)
+- Ropa interior (`ropa-interior`)
+- Medias (`medias`)
+- Camisetas (`camisetas`)
+- Sudaderas (`sudaderas`)
+- Pantalonetas (`pantalonetas`)
+- Artículos para el hogar (`hogar`)
+- Productos de plástico (`plasticos`)
+- Vasos y recipientes (`vasos`)
+- Artículos de belleza (`belleza`)
+- Accesorios para mascotas (`mascotas`)
+- Materas y almohadas (`materas-almohadas`)
+- Otros productos (`otros`)
+
+Los filtros visibles solo muestran las categorías que tienen productos
+publicados (o la categoría seleccionada en la dirección). Un producto con una
+categoría desconocida se agrupa en «Otros productos».
+
 ## Configuración (`assets/js/config.js`)
 
 - `whatsappNumber`: WhatsApp del negocio, con indicativo y solo dígitos
   (`"573132785380"`).
+- `businessName`, `nit`, `siteUrl`, `city`, `address`: datos del comercio que
+  aparecen en la tienda, la página legal y el PDF.
 - `brebKey` / `brebHolder`: llave Bre-B y titular que se muestran en la tienda,
-  la cesta y el PDF.
+  el carrito y el PDF.
 - `ivaRate` y `showIva`: `0` / `false` mientras no se discrimina IVA. Para
   mostrarlo: `ivaRate: 0.19`, `showIva: true`.
-- `shippingNote`, `paymentNote`, `legalNote`: textos de la cesta y del PDF.
-- `city`, `address`: datos que aparecen en la página legal.
+- `shippingNote`, `paymentNote`, `legalNote`: textos del carrito y del PDF.
 
 ## App de inventario «Dandy Inventario»
 
@@ -186,4 +223,7 @@ GitHub Pages sirve la rama `main` en la raíz del repo. El `CNAME` ya apunta a
 - El catálogo se pide con un parámetro anti-caché (`?v=…`) para que los
   cambios se vean apenas GitHub Pages termina de publicar.
 - Archivos de prueba (`admin/_stub.js`, `admin/_test.js`, `admin/_test.html`,
-  `_pdftest.html`) no forman parte de la tienda y no deben publicarse.
+  `_pdftest.html`, `_test.html`, `_shot.html`) no forman parte de la tienda y
+  no deben publicarse.
+- La cabecera y el pie son iguales en `index.html` y `legal.html`; el menú
+  móvil y el año del pie se cargan con `assets/js/site.js`.

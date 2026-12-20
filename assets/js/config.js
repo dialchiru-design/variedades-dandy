@@ -8,7 +8,7 @@
 export const CONFIG = {
   // Identidad de la empresa.
   businessName: "Variedades Dandy",
-  tagline: "Todo lo que necesitas, al mejor precio",
+  nit: "1043870693-3",
   siteUrl: "https://variedadesdandy.shop",
 
   // WhatsApp del negocio, con indicativo y solo dígitos.
@@ -30,14 +30,15 @@ export const CONFIG = {
   brebKey: "3102911425",
   brebHolder: "Variedades Dandy",
 
-  // Textos que se muestran en la cesta y en el PDF.
+  // Textos que se muestran en el carrito y en el PDF.
   shippingNote:
-    "El valor del envío se acuerda por WhatsApp según la ciudad y el barrio.",
+    "El costo del envío se acuerda por WhatsApp según la ciudad y el barrio. La disponibilidad y el valor definitivo se confirman antes del pago.",
   paymentNote:
-    "Pago por Bre-B a la llave 3102911425. Envía el comprobante por WhatsApp.",
-  legalNote: "Precios en pesos colombianos (COP).",
+    "Pago por transferencia Bre-B a la llave 3102911425, a nombre de Variedades Dandy. Envía el comprobante por WhatsApp.",
+  legalNote:
+    "Precios en pesos colombianos (COP). Este documento es un resumen del pedido y no una factura electrónica ni una confirmación de compra.",
 
-  // Datos del negocio (se muestran en la página de información legal).
+  // Datos del negocio.
   city: "Villavicencio",
-  address: "Calle 24 A Sur 38-04, Villavicencio",
+  address: "Calle 24 A Sur 38-04, Villavicencio (Meta)",
 };

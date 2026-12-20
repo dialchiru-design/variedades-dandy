@@ -53,16 +53,36 @@ content:
         required: true
         options:
           values:
+            - value: ropa-dama
+              label: Ropa para dama
+            - value: ropa-caballero
+              label: Ropa para caballero
+            - value: ropa-ninos
+              label: Ropa para niños
+            - value: ropa-interior
+              label: Ropa interior
             - value: medias
               label: Medias
+            - value: camisetas
+              label: Camisetas
             - value: sudaderas
               label: Sudaderas
             - value: pantalonetas
               label: Pantalonetas
-            - value: camisetas
-              label: Camisetas
-            - value: ropa-interior
-              label: Ropa interior
+            - value: hogar
+              label: Artículos para el hogar
+            - value: plasticos
+              label: Productos de plástico
+            - value: vasos
+              label: Vasos y recipientes
+            - value: belleza
+              label: Artículos de belleza
+            - value: mascotas
+              label: Accesorios para mascotas
+            - value: materas-almohadas
+              label: Materas y almohadas
+            - value: otros
+              label: Otros productos
 
       - name: available
         label: Disponible en la tienda
