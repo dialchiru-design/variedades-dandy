@@ -41,7 +41,7 @@ content:
         type: text
 
       - name: price
-        label: Precio en pesos (IVA incluido)
+        label: Precio en pesos colombianos (COP)
         type: number
         required: true
         options:

@@ -229,11 +229,20 @@ export function isWhatsappConfigured(number) {
 
 /** Texto que acompaña al PDF al compartirlo por WhatsApp. */
 export function orderMessage(config, totals) {
-  return [
+  const lines = [
     `Hola ${config.businessName}, quiero hacer este pedido:`,
-    `Total de productos: ${formatMoney(totals.total, config)} (IVA incluido).`,
+    `Total de productos: ${formatMoney(totals.total, config)}.`,
+  ];
+
+  if (config.brebKey) {
+    lines.push(`Pago por Bre-B a la llave ${config.brebKey}.`);
+  }
+
+  lines.push(
     "Adjunto el PDF con el detalle.",
     "Mi nombre: ",
     "Mi ciudad y dirección: ",
-  ].join("\n");
+  );
+
+  return lines.join("\n");
 }

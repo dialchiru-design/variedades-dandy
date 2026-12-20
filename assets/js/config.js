@@ -2,37 +2,42 @@
  * Configuración de la tienda.
  *
  * Este es el ÚNICO archivo que hay que tocar para cambiar el número de
- * WhatsApp, el nombre del negocio o los datos del IVA.
+ * WhatsApp, la llave de Bre-B o los textos de la tienda.
  * Después de cambiarlo, haz commit y push (o edítalo desde GitHub).
  */
 export const CONFIG = {
-  // Nombre que aparece en la cabecera, en el PDF y en el mensaje de WhatsApp.
+  // Identidad de la empresa.
   businessName: "Variedades Dandy",
-
-  // Web pública (se usa en el PDF y en los metadatos).
+  tagline: "Todo lo que necesitas, al mejor precio",
   siteUrl: "https://variedadesdandy.shop",
 
-  // ⚠️ CAMBIAR: número de WhatsApp con indicativo de país, solo dígitos.
-  // Ejemplo Colombia: "573001234567" (57 + número sin el 0 inicial).
-  whatsappNumber: "",
+  // WhatsApp del negocio, con indicativo y solo dígitos.
+  whatsappNumber: "573132785380",
 
   // Formato de precios.
   locale: "es-CO",
   currency: "COP",
 
-  // IVA. Los precios que se muestran ya lo incluyen.
-  // Si no eres responsable de IVA, pon ivaRate: 0 y showIva: false.
-  ivaRate: 0.19,
-  showIva: true,
+  // IVA: por ahora NO se muestra ni se discrimina, porque la facturación
+  // electrónica está en trámite. Cuando esté lista, pon:
+  //   ivaRate: 0.19,
+  //   showIva: true,
+  // y la tienda y el PDF volverán a mostrar "IVA incluido".
+  ivaRate: 0,
+  showIva: false,
+
+  // Pago por Bre-B (llave del negocio).
+  brebKey: "3102911425",
+  brebHolder: "Variedades Dandy",
 
   // Textos que se muestran en la cesta y en el PDF.
   shippingNote:
     "El valor del envío se acuerda por WhatsApp según la ciudad y el barrio.",
   paymentNote:
-    "El pago y la entrega se coordinan directamente por WhatsApp.",
+    "Pago por Bre-B a la llave 3102911425. Envía el comprobante por WhatsApp.",
   legalNote: "Precios en pesos colombianos (COP).",
 
-  // Datos de contacto (opcional, se muestran en la página de información legal).
-  contactEmail: "",
-  contactCity: "",
+  // Datos del negocio (se muestran en la página de información legal).
+  city: "Villavicencio",
+  address: "Calle 24 A Sur 38-04, Villavicencio",
 };

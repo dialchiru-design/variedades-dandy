@@ -9,10 +9,11 @@ const PAGE_H = 297;
 const M = 15;
 const CONTENT_W = PAGE_W - M * 2;
 
-const INK = [33, 29, 26];
-const MUTED = [107, 98, 89];
-const LINE = [230, 222, 211];
-const SOFT = [246, 242, 236];
+const BRAND = [96, 13, 49];
+const PINK = [222, 15, 83];
+const MUTED = [108, 90, 98];
+const LINE = [236, 223, 229];
+const SOFT = [250, 240, 244];
 
 function two(value) {
   return String(value).padStart(2, "0");
@@ -30,6 +31,14 @@ function prettyDate(date) {
   )}:${two(date.getMinutes())}`;
 }
 
+function prettyPhone(number) {
+  const digits = String(number || "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("57")) {
+    return `+57 ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}`;
+  }
+  return digits ? `+${digits}` : "";
+}
+
 function resolveJsPdf(ctor) {
   if (ctor) return ctor;
   if (typeof globalThis !== "undefined" && globalThis.jspdf && globalThis.jspdf.jsPDF) {
@@ -40,10 +49,16 @@ function resolveJsPdf(ctor) {
 
 /**
  * Crea el PDF del pedido.
- * @param {{cart: Array, config: object, date?: Date, jsPDFCtor?: Function}} options
+ * @param {{cart: Array, config: object, date?: Date, logoDataUrl?: string, jsPDFCtor?: Function}} options
  * @returns {{blob: Blob, filename: string, totals: object}}
  */
-export function createOrderPdf({ cart, config, date = new Date(), jsPDFCtor } = {}) {
+export function createOrderPdf({
+  cart,
+  config,
+  date = new Date(),
+  logoDataUrl = "",
+  jsPDFCtor,
+} = {}) {
   const JsPDF = resolveJsPdf(jsPDFCtor);
   if (!JsPDF) {
     throw new Error("No se pudo cargar jsPDF (assets/vendor/jspdf.umd.min.js).");
@@ -60,37 +75,42 @@ export function createOrderPdf({ cart, config, date = new Date(), jsPDFCtor } = 
   const money = (value) => formatMoney(value, config);
 
   function cover() {
-    doc.setFillColor(...INK);
-    doc.rect(0, 0, PAGE_W, 34, "F");
+    if (logoDataUrl) {
+      // El logo mide 1000 x 530 px.
+      doc.addImage(logoDataUrl, "PNG", M, 11, 44, 44 * 0.53);
+    } else {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(17);
+      doc.setTextColor(...BRAND);
+      doc.text(config.businessName, M, 18);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(...MUTED);
+      doc.text(String(config.siteUrl).replace(/^https?:\/\//, ""), M, 24.5);
+    }
 
-    doc.setTextColor(255, 255, 255);
+    doc.setTextColor(...BRAND);
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(17);
-    doc.text(config.businessName, M, 15);
+    doc.setFontSize(12);
+    doc.text("PEDIDO", PAGE_W - M, 15, { align: "right" });
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
-    doc.setTextColor(210, 203, 196);
-    doc.text(String(config.siteUrl).replace(/^https?:\/\//, ""), M, 21.5);
+    doc.setTextColor(...MUTED);
+    doc.text(prettyDate(date), PAGE_W - M, 20.5, { align: "right" });
+    doc.text(`Ref. VD-${stamp(date)}`, PAGE_W - M, 25, { align: "right" });
 
-    doc.setTextColor(255, 255, 255);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text("PEDIDO", PAGE_W - M, 14, { align: "right" });
+    doc.setDrawColor(...PINK);
+    doc.setLineWidth(0.8);
+    doc.line(M, 41, PAGE_W - M, 41);
 
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.5);
-    doc.setTextColor(210, 203, 196);
-    doc.text(prettyDate(date), PAGE_W - M, 19.5, { align: "right" });
-    doc.text(`Ref. VD-${stamp(date)}`, PAGE_W - M, 24.5, { align: "right" });
-
-    y = 44;
+    y = 49;
   }
 
   function runningHead() {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
-    doc.setTextColor(...MUTED);
+    doc.setTextColor(...BRAND);
     doc.text(`${config.businessName} · Pedido (continuación)`, M, 14);
     doc.setDrawColor(...LINE);
     doc.setLineWidth(0.3);
@@ -121,19 +141,25 @@ export function createOrderPdf({ cart, config, date = new Date(), jsPDFCtor } = 
 
   function footer() {
     const pages = doc.getNumberOfPages();
+    const phone = prettyPhone(config.whatsappNumber);
+
     for (let page = 1; page <= pages; page += 1) {
       doc.setPage(page);
       doc.setDrawColor(...LINE);
       doc.setLineWidth(0.2);
       doc.line(M, PAGE_H - 14, PAGE_W - M, PAGE_H - 14);
+
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
       doc.setTextColor(...MUTED);
       doc.text(
-        `Pedido generado en ${String(config.siteUrl).replace(/^https?:\/\//, "")}`,
+        `${config.businessName} · ${String(config.siteUrl).replace(/^https?:\/\//, "")}`,
         M,
         PAGE_H - 9,
       );
+      if (phone) {
+        doc.text(`WhatsApp ${phone}`, PAGE_W / 2, PAGE_H - 9, { align: "center" });
+      }
       doc.text(`Página ${page} de ${pages}`, PAGE_W - M, PAGE_H - 9, {
         align: "right",
       });
@@ -153,21 +179,19 @@ export function createOrderPdf({ cart, config, date = new Date(), jsPDFCtor } = 
 
     ensureSpace(rowHeight);
 
-    doc.setTextColor(...INK);
+    doc.setTextColor(...BRAND);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9.5);
     doc.text(nameLines, M + 2, y + 5.5);
 
-    let detailY = y + 5.5 + nameLines.length * 4.4;
     if (hasVariant) {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(...MUTED);
-      doc.text(line.variant, M + 2, detailY);
-      detailY += 4;
+      doc.text(line.variant, M + 2, y + 5.5 + nameLines.length * 4.4);
     }
 
-    doc.setTextColor(...INK);
+    doc.setTextColor(...BRAND);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9.5);
     doc.text(String(line.qty), 128, y + 5.5, { align: "center" });
@@ -191,8 +215,8 @@ export function createOrderPdf({ cart, config, date = new Date(), jsPDFCtor } = 
   const valueX = PAGE_W - M - 1;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11.5);
-  doc.setTextColor(...INK);
+  doc.setFontSize(12);
+  doc.setTextColor(...BRAND);
   doc.text("Total productos", labelX, y, { align: "right" });
   doc.text(money(totals.total), valueX, y, { align: "right" });
 

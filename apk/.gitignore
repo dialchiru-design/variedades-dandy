@@ -1,0 +1,4 @@
+# Carpeta temporal de compilación de la APK
+.build/
+# Firma v4 (no se usa)
+*.idsig

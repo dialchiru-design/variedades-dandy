@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Inventario · Variedades Dandy</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#600D31" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <a class="sr-only" href="#main-content">Ir al contenido</a>
+
+    <!-- ======================= Configurar código de acceso ======================= -->
+    <section id="screen-token" class="screen token-screen" hidden>
+      <div class="token-card">
+        <button id="token-back" class="bar-btn token-back" type="button" hidden>
+          ← Volver
+        </button>
+        <img
+          class="token-logo"
+          src="../assets/images/variedades-dandy.svg"
+          alt="Variedades Dandy"
+          width="210"
+          height="114"
+        />
+        <h1>Inventario</h1>
+        <p class="token-lead">
+          Edita los productos de la tienda desde tu teléfono. Solo hay que
+          conectar la app una vez.
+        </p>
+
+        <details class="howto">
+          <summary>¿Cómo consigo el código de acceso?</summary>
+          <ol>
+            <li>
+              Abre <strong>github.com</strong> en el navegador e inicia sesión
+              con la cuenta de la tienda.
+            </li>
+            <li>
+              Toca tu foto (arriba a la derecha) y entra en
+              <strong>Settings</strong>.
+            </li>
+            <li>
+              Al final del menú: <strong>Developer settings</strong> →
+              <strong>Personal access tokens</strong> →
+              <strong>Fine-grained tokens</strong>.
+            </li>
+            <li>
+              Toca <strong>Generate new token</strong>. Nombre:
+              <em>Inventario Dandy</em>. Expiración: <em>No expiration</em>.
+            </li>
+            <li>
+              En <strong>Repository access</strong> elige
+              <em>Only select repositories</em> y marca
+              <strong>variedades-dandy</strong>.
+            </li>
+            <li>
+              En <strong>Permissions</strong> → <strong>Repository permissions</strong>
+              → <strong>Contents</strong>: elige <em>Read and write</em>.
+            </li>
+            <li>
+              Toca <strong>Generate token</strong>, copia el código que empieza
+              por <code>github_pat_</code> y pégalo aquí abajo.
+            </li>
+          </ol>
+        </details>
+
+        <form id="token-form" novalidate>
+          <label class="f-label" for="token-input"
+            >Código de acceso (token de GitHub)</label
+          >
+          <textarea
+            id="token-input"
+            class="f-input f-token"
+            rows="3"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="github_pat_…"
+          ></textarea>
+          <p id="token-error" class="form-error" role="alert" hidden></p>
+          <button id="token-submit" class="btn btn-primary btn-block" type="submit">
+            Conectar
+          </button>
+        </form>
+
+        <p class="token-foot">
+          El código se guarda solo en este teléfono y lo puedes borrar cuando
+          quieras desde Configuración.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================ Pantalla principal ============================ -->
+    <section id="screen-main" class="screen" hidden>
+      <header class="app-bar">
+        <div class="app-bar-brand">
+          <span class="app-bar-mark" aria-hidden="true">
+            <img src="../assets/images/logo-d.svg" alt="" width="22" height="26" />
+          </span>
+          <div>
+            <p class="app-bar-title">Inventario</p>
+            <p class="app-bar-sub">Variedades Dandy</p>
+          </div>
+        </div>
+        <div class="app-bar-actions">
+          <button
+            id="btn-refresh"
+            class="icon-action"
+            type="button"
+            aria-label="Actualizar la lista"
+            title="Actualizar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            id="btn-settings"
+            class="icon-action"
+            type="button"
+            aria-label="Configuración"
+            title="Configuración"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 7h9M18 7h2M4 17h3M12 17h8"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <circle cx="15.5" cy="7" r="2.3" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="9.5" cy="17" r="2.3" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main">
+        <div id="net-banner" class="banner banner-warn" hidden>
+          Sin conexión a internet. No se pueden guardar cambios hasta que vuelva
+          la señal.
+        </div>
+
+        <div class="toolbar">
+          <label class="search">
+            <span class="sr-only">Buscar producto</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="m16 16 4.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Buscar producto…"
+              autocomplete="off"
+            />
+          </label>
+          <button id="btn-new" class="btn btn-primary btn-new" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 5v14M5 12h14"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+            Nuevo
+          </button>
+        </div>
+
+        <div
+          id="category-chips"
+          class="chips"
+          role="group"
+          aria-label="Filtrar por categoría"
+        ></div>
+
+        <p id="summary" class="summary" aria-live="polite"></p>
+
+        <div id="list-status" class="list-status" aria-live="polite"></div>
+        <ul id="product-list" class="product-list" hidden></ul>
+      </main>
+
+      <footer class="main-foot">
+        <p>
+          Los cambios se publican en <strong>variedadesdandy.shop</strong> en
+          1–2 minutos.
+        </p>
+        <a
+          id="view-store"
+          class="main-foot-link"
+          href="https://variedadesdandy.shop/"
+          target="_blank"
+          rel="noopener"
+          >Ver la tienda ↗</a
+        >
+      </footer>
+    </section>
+
+    <!-- ============================== Formulario ============================== -->
+    <section id="screen-form" class="sheet" aria-hidden="true" hidden>
+      <header class="sheet-bar">
+        <button id="form-cancel" class="bar-btn" type="button">Cancelar</button>
+        <h2 id="form-title" class="sheet-title">Nuevo producto</h2>
+        <span class="bar-spacer" aria-hidden="true"></span>
+      </header>
+
+      <form id="product-form" class="sheet-body" novalidate>
+        <div class="photo-field">
+          <div id="photo-preview" class="photo-preview">
+            <img id="photo-img" alt="Foto del producto" hidden />
+            <div id="photo-empty" class="photo-empty">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 8.5h3l1.5-2.2h7L17 8.5h3v10.7H4z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12" cy="13.5" r="3.2" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <p>Agrega una foto del producto</p>
+            </div>
+          </div>
+          <div class="photo-actions">
+            <button id="photo-pick" class="btn btn-ghost" type="button">
+              Elegir foto
+            </button>
+            <button
+              id="photo-clear"
+              class="btn btn-ghost btn-danger-ghost"
+              type="button"
+              hidden
+            >
+              Quitar foto
+            </button>
+          </div>
+          <input id="photo-input" type="file" accept="image/*" hidden />
+          <p id="photo-note" class="hint">
+            La foto se optimiza automáticamente antes de subirla.
+          </p>
+        </div>
+
+        <label class="f-field">
+          <span class="f-label">Nombre del producto *</span>
+          <input
+            id="field-name"
+            class="f-input"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Ej.: Medias de hombre"
+          />
+        </label>
+
+        <label class="f-field">
+          <span class="f-label">Descripción</span>
+          <textarea
+            id="field-description"
+            class="f-input"
+            rows="3"
+            placeholder="Ej.: Paquete x3 de medias para hombre adulto."
+          ></textarea>
+        </label>
+
+        <div class="f-row">
+          <label class="f-field">
+            <span class="f-label">Precio (COP) *</span>
+            <input
+              id="field-price"
+              class="f-input"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              step="100"
+              placeholder="6000"
+            />
+          </label>
+          <label class="f-field">
+            <span class="f-label">Categoría *</span>
+            <select id="field-category" class="f-input"></select>
+          </label>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <p class="switch-title">Disponible en la tienda</p>
+            <p class="hint">Si lo apagas, aparece como «Agotado».</p>
+          </div>
+          <button
+            id="field-available"
+            class="switch"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Disponible en la tienda"
+          >
+            <span class="switch-dot"></span>
+          </button>
+        </div>
+
+        <section class="variants" aria-labelledby="variants-title">
+          <h3 id="variants-title" class="variants-title">
+            Tallas y colores <span class="opt">(opcional)</span>
+          </h3>
+          <p class="hint">
+            Úsalos si un producto tiene varias opciones, cada una con su precio
+            o disponibilidad.
+          </p>
+          <div id="variants-list" class="variants-list"></div>
+          <button id="variant-add" class="btn btn-ghost btn-block" type="button">
+            ＋ Añadir opción
+          </button>
+        </section>
+
+        <button
+          id="form-delete"
+          class="btn btn-danger-ghost btn-block"
+          type="button"
+          hidden
+        >
+          Eliminar producto
+        </button>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-spacer" aria-hidden="true"></div>
+      </form>
+
+      <footer class="sheet-foot">
+        <button
+          id="form-save"
+          class="btn btn-primary btn-block"
+          type="submit"
+          form="product-form"
+        >
+          Guardar cambios
+        </button>
+      </footer>
+    </section>
+
+    <!-- ============================== Configuración ============================== -->
+    <section id="sheet-settings" class="sheet" aria-hidden="true" hidden>
+      <header class="sheet-bar">
+        <button id="settings-close" class="bar-btn" type="button">Cerrar</button>
+        <h2 class="sheet-title">Configuración</h2>
+        <span class="bar-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="sheet-body">
+        <div class="info-card">
+          <p class="info-title">Cuenta conectada</p>
+          <p id="settings-account" class="info-text"></p>
+          <p id="settings-repo" class="info-text">Repositorio: variedades-dandy</p>
+        </div>
+
+        <button id="btn-test" class="btn btn-ghost btn-block" type="button">
+          Probar conexión
+        </button>
+        <button id="btn-change-token" class="btn btn-ghost btn-block" type="button">
+          Cambiar código de acceso
+        </button>
+        <button id="btn-logout" class="btn btn-danger-ghost btn-block" type="button">
+          Cerrar sesión en este teléfono
+        </button>
+
+        <p class="hint settings-hint">
+          Los cambios que guardes se publican en la tienda en 1–2 minutos. Si
+          algo falla, lo escrito en el formulario se conserva para volver a
+          intentarlo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================ Confirmar ================================ -->
+    <div id="confirm-backdrop" class="modal-backdrop" hidden>
+      <div
+        class="modal"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-title"
+        aria-describedby="confirm-text"
+      >
+        <h2 id="confirm-title" class="modal-title">¿Seguro?</h2>
+        <p id="confirm-text" class="modal-text"></p>
+        <div class="modal-actions">
+          <button id="confirm-cancel" class="btn btn-ghost" type="button">
+            Cancelar
+          </button>
+          <button id="confirm-ok" class="btn btn-danger" type="button">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

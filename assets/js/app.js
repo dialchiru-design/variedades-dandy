@@ -21,7 +21,7 @@ const STORAGE_KEY = "vd_cart_v1";
 const PLACEHOLDER_IMAGE =
   "data:image/svg+xml;charset=utf-8," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#efe8de"/><text x="300" y="375" font-family="Arial, sans-serif" font-size="28" fill="#a3968a" text-anchor="middle">Sin foto</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#f9ebf0"/><text x="300" y="375" font-family="Arial, sans-serif" font-size="28" fill="#b58a9a" text-anchor="middle">Sin foto</text></svg>`,
   );
 
 const state = {
@@ -60,6 +60,7 @@ const el = {
 };
 
 let toastTimer = 0;
+let logoDataUrl = "";
 
 function escapeHtml(value) {
   return String(value)
@@ -345,8 +346,58 @@ function buildPdf() {
   const { blob, filename, totals } = createOrderPdf({
     cart: state.cart,
     config: CONFIG,
+    logoDataUrl,
   });
   return { blob, filename, totals };
+}
+
+/** Carga el logo como data URL para incrustarlo en el PDF. */
+function loadLogo() {
+  fetch("assets/images/logo-variedades-dandy.png")
+    .then((response) => {
+      if (!response.ok) throw new Error(`Logo: ${response.status}`);
+      return response.blob();
+    })
+    .then(
+      (blob) =>
+        new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        }),
+    )
+    .then((dataUrl) => {
+      if (dataUrl.startsWith("data:image/")) logoDataUrl = dataUrl;
+    })
+    .catch((error) => {
+      console.warn("No se pudo cargar el logo para el PDF:", error);
+    });
+}
+
+/** Copia la llave de Bre-B al portapapeles. */
+async function copyBrebKey() {
+  const key = String(CONFIG.brebKey || "");
+  if (!key) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(key);
+    } else {
+      const input = document.createElement("textarea");
+      input.value = key;
+      input.setAttribute("readonly", "");
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      const ok = document.execCommand && document.execCommand("copy");
+      input.remove();
+      if (ok === false) throw new Error("No se pudo copiar");
+    }
+    toast(`Llave Bre-B copiada: ${key}`);
+  } catch (error) {
+    toast(`Llave Bre-B: ${key}`, 5000);
+  }
 }
 
 async function sendOrder() {
@@ -485,6 +536,10 @@ function wireEvents() {
   el.cartSend.addEventListener("click", sendOrder);
   el.cartDownload.addEventListener("click", downloadOrder);
 
+  document.querySelectorAll("[data-copy-key]").forEach((button) => {
+    button.addEventListener("click", copyBrebKey);
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && el.cartPanel.classList.contains("is-open")) {
       closeCart();
@@ -554,8 +609,20 @@ function init() {
     }
   }
 
+  // Datos de la empresa que vienen de config.js.
+  if (CONFIG.brebKey) {
+    document.querySelectorAll("[data-breb-key]").forEach((node) => {
+      node.textContent = CONFIG.brebKey;
+    });
+  }
+  const shippingNote = document.querySelector("#cart-shipping-note");
+  if (shippingNote && CONFIG.shippingNote) {
+    shippingNote.textContent = CONFIG.shippingNote;
+  }
+
   wireEvents();
   renderCart();
+  loadLogo();
   loadProducts();
 }
 
