@@ -1241,34 +1241,41 @@ h3 {
 /* ----------------------------- página legal ----------------------------- */
 
 .legal {
-  max-width: 800px;
+  max-width: 880px;
   padding-block: 36px 64px;
 }
 
-.legal h1 {
-  color: var(--wine);
-  font-size: clamp(27px, 5vw, 38px);
-  font-weight: 800;
+.legal-head {
+  margin-bottom: 24px;
 }
 
-.legal .lead {
-  margin-top: 10px;
+.legal-kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.legal h1 {
+  margin: 0;
+  color: var(--wine);
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.legal-lead {
+  max-width: 58ch;
+  margin: 12px 0 0;
   color: var(--muted);
   font-size: 17px;
-}
-
-.legal h2 {
-  margin-top: 34px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--soft);
-  color: var(--wine);
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.legal p,
-.legal li {
-  color: #3f2a34;
+  line-height: 1.55;
 }
 
 .legal a {
@@ -1276,20 +1283,392 @@ h3 {
   font-weight: 600;
 }
 
-.legal ul {
-  padding-left: 22px;
+.legal p {
+  margin: 0;
+  color: #3f2a34;
+  line-height: 1.6;
 }
 
-.legal li + li {
-  margin-top: 8px;
+.legal p + p {
+  margin-top: 10px;
+}
+
+/* Resumen «de un vistazo» */
+.legal-glance {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.glance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.glance-label {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.glance-item strong {
+  color: var(--wine);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.glance-item span:last-child {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Tarjetas de contenido */
+.legal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.legal-grid .legal-card + .legal-card {
+  margin-top: 0;
+}
+
+.legal-card {
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(96, 13, 49, 0.05);
+}
+
+.legal-card + .legal-card {
+  margin-top: 16px;
+}
+
+.legal h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  color: var(--wine);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.legal-num {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--wine);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Datos del vendedor */
+.legal-data {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.legal-data > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+}
+
+.legal-data dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding-top: 1px;
+}
+
+.legal-data dd {
+  margin: 0;
+  color: #3f2a34;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Cajita Bre-B */
+.legal-breb {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
+  color: #fff;
+}
+
+.breb-label {
+  color: var(--brand-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.breb-key {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.breb-holder {
+  color: #f4d9e4;
+  font-size: 13px;
+}
+
+/* Pasos del pedido */
+.legal-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: legal-step;
+}
+
+.legal-steps li {
+  position: relative;
+  padding: 13px 14px 13px 46px;
+  border-radius: 14px;
+  background: var(--soft);
+  counter-increment: legal-step;
+}
+
+.legal-steps li::before {
+  content: counter(legal-step);
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.legal-steps strong {
+  display: block;
+  color: var(--wine);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.legal-steps span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Cambios y garantía */
+.legal-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 2px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #f7c1d2;
+  border-radius: 14px;
+  background: #fff4f7;
+}
+
+.legal-alert .alert-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.legal-alert p {
+  margin: 0;
+  color: #4a1f30;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.legal-alert strong {
+  color: var(--brand-dark);
+}
+
+.legal-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.legal-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.legal-tile h3 {
+  margin: 0;
+  color: var(--wine);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.legal-tile p {
+  margin: 0;
+  color: #3f2a34;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.legal-ref {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.legal-card > .legal-ref {
+  margin-top: 12px;
+  padding-top: 0;
+}
+
+.legal-fine {
+  margin-top: 14px !important;
+  color: var(--muted) !important;
+  font-size: 13px;
+}
+
+/* Llamada final a WhatsApp */
+.legal-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+  padding: 24px 26px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.legal-cta h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  font-size: 22px;
+}
+
+.legal-cta p {
+  max-width: 56ch;
+  margin: 0;
+  color: #f3d7e2;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.legal-cta .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
 }
 
 .legal-updated {
-  margin-top: 36px;
+  margin-top: 30px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--muted) !important;
   font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .legal-glance {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .legal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-tiles,
+  .legal-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .legal-cta .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .legal-card {
+    padding: 18px 16px;
+  }
+
+  .legal-data > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .legal-breb {
+    padding: 14px 16px;
+  }
+
+  .breb-key {
+    font-size: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
